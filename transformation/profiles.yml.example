@@ -1,0 +1,23 @@
+cdc_data_platform:
+  target: dev
+  outputs:
+    dev:
+      type: redshift
+      host: your-redshift-cluster.region.redshift.amazonaws.com
+      port: 5439
+      user: "{{ env_var('REDSHIFT_USER') }}"
+      password: "{{ env_var('REDSHIFT_PASSWORD') }}"
+      dbname: dev
+      schema: public
+      threads: 4
+      keepalive_idle: 0
+      
+    prod:
+      type: redshift
+      host: "{{ env_var('REDSHIFT_HOST') }}"
+      port: 5439
+      user: "{{ env_var('REDSHIFT_USER') }}"
+      password: "{{ env_var('REDSHIFT_PASSWORD') }}"
+      dbname: prod
+      schema: public
+      threads: 8

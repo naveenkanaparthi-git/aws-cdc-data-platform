@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw_cdc
+    description: Raw CDC events from S3
+    schema: public
+    tables:
+      - name: cdc_events
+        description: Change data capture events from PostgreSQL
+        columns:
+          - name: change_log_id
+            description: Unique identifier for the change log entry
+          - name: table_name
+            description: Source table name
+          - name: operation
+            description: Type of operation (INSERT, UPDATE, DELETE)
+          - name: record_id
+            description: ID of the affected record
+          - name: old_data
+            description: Previous state of the record (JSON)
+          - name: new_data
+            description: New state of the record (JSON)
+          - name: change_timestamp
+            description: Timestamp when the change occurred
+          - name: captured_at
+            description: Timestamp when the change was captured

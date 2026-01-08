@@ -1,0 +1,31 @@
+aws:
+  region: us-east-1
+  s3:
+    raw_bucket: your-raw-bucket-name
+    curated_bucket: your-curated-bucket-name
+  redshift:
+    cluster: your-redshift-cluster
+    database: analytics
+    schema: public
+    iam_role: arn:aws:iam::ACCOUNT:role/redshift-role
+
+cdc:
+  batch_size: 1000
+  poll_interval: 60  # seconds
+  mode: continuous  # or 'once'
+  tables:
+    - customers
+    - orders
+    - products
+
+database:
+  host: localhost
+  port: 5432
+  database: postgres
+  user: postgres
+  password: postgres
+
+data_quality:
+  null_threshold: 0.1
+  freshness_hours: 24
+  min_record_count: 1

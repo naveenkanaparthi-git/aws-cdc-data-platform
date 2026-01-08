@@ -1,0 +1,9 @@
+aws_region = "us-east-1"
+project_name = "cdc-data-platform"
+environment = "dev"
+
+create_redshift = false
+redshift_database_name = "analytics"
+redshift_master_username = "admin"
+redshift_master_password = "CHANGE_ME"
+redshift_node_type = "dc2.large"
